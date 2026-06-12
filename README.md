@@ -42,6 +42,7 @@ The system follows a strict, decoupled SaaS-ready architecture designed for low 
 
 📂 Repository Structure
 
+'''text
 TCPTracker/
 ├── app.py                            # FastAPI & Scapy live-sniffer backend
 ├── tcp_tracker_high_precision.json   # Trained XGBoost NIDS weights
@@ -52,3 +53,4 @@ TCPTracker/
 │   ├── src/index.css                 # Tailwind directives
 │   └── package.json                  
 └── README.md
+'''
