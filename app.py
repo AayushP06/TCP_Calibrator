@@ -1,4 +1,5 @@
 import asyncio
+import json
 import threading
 import time
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -18,10 +19,48 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+active_connections = []
+
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    active_connections.append(websocket)
+    try:
+        while True:
+            # Keep the connection alive
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        active_connections.remove(websocket)
+
+# Example of how your sniffer thread should send alerts to the frontend:
+async def broadcast_alert(alert_dict):
+    for connection in active_connections:
+        await connection.send_json(alert_dict)
 # Global tracking elements
 STRICT_THRESHOLD = 0.95
 active_flows = {}
 connected_clients = set()
+
+# Inside app.py
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    active_connections.append(websocket)
+    try:
+        while True:
+            # Listen for settings updates from the React frontend
+            data = await websocket.receive_text()
+            payload = json.loads(data)
+            
+            if payload.get("type") == "UPDATE_THRESHOLD":
+                # Assuming you have a global variable holding your threshold
+                global CURRENT_ML_THRESHOLD
+                CURRENT_ML_THRESHOLD = float(payload.get("value"))
+                print(f"[*] Engine Threshold adjusted to {CURRENT_ML_THRESHOLD}")
+                
+    except WebSocketDisconnect:
+        active_connections.remove(websocket)
 
 # Thread-safe event loop and queue to pass alerts from the Scapy thread to the FastAPI async loop
 async_loop = None
