@@ -1,0 +1,118 @@
+{
+  "(i) sim_unchanged": {
+    "variant_name": "(i) sim_unchanged",
+    "data_grade": "simulated",
+    "total_windows": 16668,
+    "attack_windows": 1,
+    "benign_windows": 16667,
+    "tp": 1,
+    "fp": 0,
+    "tn": 16667,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+      0.2065,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 1.0,
+    "review_count": 1,
+    "review_pct": 0.0001,
+    "attack_detected_count": 1,
+    "total_incidents_tested": 1,
+    "incident_detection_rate": 1.0,
+    "mean_detection_latency_sec": 0.0,
+    "false_incidents_per_hour": 0.0
+  },
+  "(ii) sim_recalibrated": {
+    "variant_name": "(ii) sim_recalibrated",
+    "data_grade": "calibrated_real",
+    "total_windows": 16668,
+    "attack_windows": 1,
+    "benign_windows": 16667,
+    "tp": 1,
+    "fp": 0,
+    "tn": 16667,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+      0.2065,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 1.0,
+    "review_count": 1,
+    "review_pct": 0.0001,
+    "attack_detected_count": 1,
+    "total_incidents_tested": 1,
+    "incident_detection_rate": 1.0,
+    "mean_detection_latency_sec": 0.0,
+    "false_incidents_per_hour": 0.0
+  },
+  "(iii) real_trained": {
+    "variant_name": "(iii) real_trained",
+    "data_grade": "real_capture",
+    "total_windows": 16668,
+    "attack_windows": 1,
+    "benign_windows": 16667,
+    "tp": 0,
+    "fp": 0,
+    "tn": 16667,
+    "fn": 1,
+    "precision": 0.0,
+    "precision_ci": [
+      0.0,
+      0.0
+    ],
+    "recall": 0.0,
+    "recall_ci": [
+      0.0,
+      0.7935
+    ],
+    "f1_score": 0.0,
+    "review_count": 0,
+    "review_pct": 0.0,
+    "attack_detected_count": 0,
+    "total_incidents_tested": 1,
+    "incident_detection_rate": 0.0,
+    "mean_detection_latency_sec": 0.0,
+    "false_incidents_per_hour": 0.0
+  },
+  "(iv) real_sim_pretrain": {
+    "variant_name": "(iv) real_sim_pretrain",
+    "data_grade": "ablation",
+    "total_windows": 16668,
+    "attack_windows": 1,
+    "benign_windows": 16667,
+    "tp": 1,
+    "fp": 0,
+    "tn": 16667,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+      0.2065,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 1.0,
+    "review_count": 1,
+    "review_pct": 0.0001,
+    "attack_detected_count": 1,
+    "total_incidents_tested": 1,
+    "incident_detection_rate": 1.0,
+    "mean_detection_latency_sec": 0.0,
+    "false_incidents_per_hour": 0.0
+  }
+}

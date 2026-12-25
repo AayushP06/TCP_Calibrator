@@ -1,14 +1,18 @@
+import argparse
 import time
 import pandas as pd
 import xgboost as xgb
 from scapy.all import sniff, IP, TCP
 
+import config
+
 print("🧠 Loading High-Precision NIDS Brain...")
 model = xgb.XGBClassifier()
 model.load_model('tcp_tracker_high_precision.json')
 
-# The strict threshold you configured earlier
-STRICT_THRESHOLD = 0.95
+# The strict threshold is now configurable via --threshold (validated in config.py).
+# `config.STRICT_THRESHOLD` holds the process-wide value so it stays in sync with
+# app.py, which shares the same config module.
 
 # This dictionary acts as our short-term memory to track active connections over time
 active_flows = {}
@@ -67,14 +71,39 @@ def process_packet(packet):
         risk_score = model.predict_proba(live_features)[0][1]
         
         # The Security Tripwire
-        if risk_score >= STRICT_THRESHOLD:
+        if risk_score >= config.STRICT_THRESHOLD:
             print(f"🚨 [ALERT] SYN FLOOD SIGNATURE DETECTED!")
             print(f"   -> Target: {dst_ip}:{dst_port}")
             print(f"   -> Risk Confidence: {risk_score * 100:.2f}% | Packets/s: {total_packets / duration:.0f}")
             print(f"   -> Action: INTRUSION BLOCKED\n")
 
-print("🛡️ TCPTracker Live NIDS Armed and Active.")
-print("Listening to network traffic in real-time. Press Ctrl+C to stop.\n")
+def build_arg_parser() -> argparse.ArgumentParser:
+    """CLI parser for the standalone detector (shared --threshold flag)."""
+    parser = argparse.ArgumentParser(description="TCPTracker live NIDS sniffer")
+    config.add_threshold_argument(parser)
+    parser.add_argument(
+        "--iface",
+        default="Wi-Fi",
+        help="Network interface to sniff on (default: Wi-Fi). "
+             "On Linux use e.g. eth0; use 'all' for every interface.",
+    )
+    return parser
 
-# Start listening! store=False prevents the script from eating up all your RAM
-sniff(prn=process_packet, store=False)
+
+def main(argv=None) -> None:
+    args = build_arg_parser().parse_args(argv)
+
+    # Apply the CLI threshold to the shared config (already range-validated).
+    applied = config.set_threshold(args.threshold)
+
+    print("🛡️ TCPTracker Live NIDS Armed and Active.")
+    print(f"   Detection threshold: {applied:.2f}")
+    print(f"   Interface: {args.iface}")
+    print("Listening to network traffic in real-time. Press Ctrl+C to stop.\n")
+
+    # Start listening! store=False prevents the script from eating up all your RAM
+    sniff(filter="tcp", iface=args.iface, prn=process_packet, store=False)
+
+
+if __name__ == "__main__":
+    main()

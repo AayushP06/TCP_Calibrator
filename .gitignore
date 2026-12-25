@@ -1,4 +1,38 @@
+# Python
 .venv/
+venv/
+env/
 __pycache__/
-data/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
+# Local environment files
+.env
+.env.*
+!.env.example
+tcptracker-ui/.env
+tcptracker-ui/.env.*
+!tcptracker-ui/.env.example
+
+# Generated/local data
+data/
+*.pcap
+*.pcapng
+
+# Node/Vite frontend
+tcptracker-ui/node_modules/
+tcptracker-ui/dist/
+tcptracker-ui/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

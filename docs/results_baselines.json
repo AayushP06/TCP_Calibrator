@@ -1,0 +1,102 @@
+{
+  "iptables_hashlimit": {
+    "name": "iptables Hashlimit",
+    "approach_type": "Token-Bucket Rule",
+    "total_windows": 17961,
+    "tp": 1,
+    "fp": 34,
+    "tn": 17926,
+    "fn": 0,
+    "precision": 0.0286,
+    "precision_ci": [
+      0.0051,
+      0.1453
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 0.0556,
+    "incident_detection_rate": 1.0,
+    "latency_sec": 0.0,
+    "false_alerts_per_hour": 6.81,
+    "strengths": "Fastest execution (in-kernel O(1)), minimal memory",
+    "weaknesses": "Rigid threshold, blind to low-and-slow, false drops on flash crowd"
+  },
+  "suricata_threshold": {
+    "name": "Suricata Threshold",
+    "approach_type": "Signature / Volume Rule",
+    "total_windows": 17961,
+    "tp": 1,
+    "fp": 0,
+    "tn": 17960,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+      0.2065,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 1.0,
+    "incident_detection_rate": 1.0,
+    "latency_sec": 0.0,
+    "false_alerts_per_hour": 0.0,
+    "strengths": "Industry-standard rule format, C multithreading",
+    "weaknesses": "Requires manual threshold tuning per port, alert fatigue on spikes"
+  },
+  "zeek_notice": {
+    "name": "Zeek Notice",
+    "approach_type": "Stateful Heuristic",
+    "total_windows": 17961,
+    "tp": 1,
+    "fp": 0,
+    "tn": 17960,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+      0.2065,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 1.0,
+    "incident_detection_rate": 1.0,
+    "latency_sec": 0.0,
+    "false_alerts_per_hour": 0.0,
+    "strengths": "Protocol-aware handshake completion tracking, rich log context",
+    "weaknesses": "Connection state memory exhaustion under massive flood"
+  },
+  "tcptracker_ml": {
+    "name": "TCPTracker (XGBoost + Conformal)",
+    "approach_type": "ML + Conformal Prediction",
+    "total_windows": 17961,
+    "tp": 1,
+    "fp": 17,
+    "tn": 17943,
+    "fn": 0,
+    "precision": 0.0556,
+    "precision_ci": [
+      0.0099,
+      0.2576
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+      0.2065,
+      1.0
+    ],
+    "f1_score": 0.1053,
+    "incident_detection_rate": 1.0,
+    "latency_sec": 0.0,
+    "false_alerts_per_hour": 3.41,
+    "strengths": "Multi-feature correlation, adaptive without hardcoded rates, REVIEW state",
+    "weaknesses": "Requires offline calibration data, higher compute than simple token bucket"
+  }
+}
